@@ -1,52 +1,301 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My First Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight Studio | Websites and Branding</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2f5ff;
-  color: #172554;
-  text-align: center;
-}
-header {
-  background: #172554;
-  color: white;
-  padding: 22px;
-  font-size: 22px;
-  font-weight: bold;
-}
-main { padding: 75px 20px; }
-h1 { font-size: 38px; }
-p { font-size: 18px; line-height: 1.7; }
-a {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 14px 28px;
-  background: #2563eb;
-  color: white;
-  text-decoration: none;
-  border-radius: 9px;
-}
-footer {
-  padding: 20px;
-  color: #64748b;
-}
+  :root {
+    --ink: #14213d;
+    --blue: #2b50d8;
+    --sun: #ffb627;
+    --mist: #eef2fa;
+    --white: #ffffff;
+    --muted: #52607d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 20px; }
+  p { color: var(--muted); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1100px, 90%); margin: auto; }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    border-bottom: 1px solid var(--mist);
+  }
+  nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font: bold 1.35rem Georgia, serif; }
+  .links { display: flex; gap: 32px; list-style: none; }
+  .links a:hover, .links a.active { color: var(--blue); }
+  .menu-btn { display: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 2px solid var(--blue);
+    background: var(--blue);
+    color: var(--white);
+    font: 600 1rem inherit;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(43, 80, 216, .28);
+  }
+  .btn.outline { background: transparent; color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { background: var(--mist); padding: 80px 0; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero p { font-size: 1.15rem; margin: 24px 0 32px; max-width: 520px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .art {
+    position: relative;
+    height: 420px;
+    border-radius: 220px 220px 16px 16px;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .art::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--sun);
+    top: 80px;
+    left: calc(50% - 80px);
+  }
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 62% -20% -20%;
+    border-radius: 50% 50% 0 0;
+    background: var(--blue);
+  }
+
+  /* Sections */
+  section.block { padding: 90px 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .facts { list-style: none; }
+  .facts li { padding: 18px 0; border-bottom: 1px solid #d8deeb; }
+  .facts strong { display: block; }
+
+  #services { background: var(--ink); color: var(--white); }
+  #services p { color: #c5cde0; }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    margin-top: 40px;
+  }
+  .service { border-top: 4px solid var(--sun); padding-top: 22px; }
+  .service h3 { margin-bottom: 8px; font-size: 1.3rem; }
+
+  form { display: grid; gap: 16px; }
+  label { font-weight: 600; }
+  input, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 16px;
+    font: inherit;
+    border: 1px solid #b9c3da;
+    border-radius: 10px;
+  }
+  textarea { resize: vertical; }
+  #status { font-weight: 600; color: var(--blue); }
+
+  footer { background: var(--mist); text-align: center; padding: 28px 0; }
+
+  /* Mobile */
+  @media (max-width: 760px) {
+    .menu-btn {
+      display: block;
+      background: none;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font: inherit;
+    }
+    .links {
+      display: none;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--white);
+      border-bottom: 1px solid #d8deeb;
+    }
+    .links.open { display: flex; }
+    .links a { display: block; padding: 14px 5%; }
+    .hero { padding: 56px 0; }
+    .hero .wrap, .split, .services { grid-template-columns: 1fr; gap: 40px; }
+    .art { height: 300px; }
+    section.block { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
 </style>
 </head>
 <body>
-<header>My First Website</header>
+
+<header>
+  <nav class="wrap">
+    <a href="#home" class="logo">Northlight Studio</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="links" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
 <main>
-<h1>Welcome to My Website!</h1>
-<p>This is my first website.<br>
-I created it using GitHub and AI.</p>
-<a href="mailto:hello@example.com">Contact Me</a>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <h1>Websites that help your business get noticed</h1>
+        <p>We design clear, fast and attractive websites and brands for small businesses that want to grow.</p>
+        <div class="actions">
+          <a href="#contact" class="btn">Start a project</a>
+          <a href="#services" class="btn outline">View services</a>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="Abstract sunrise artwork"></div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap split">
+      <div>
+        <h2>About us</h2>
+        <p>Northlight is a small creative studio. We listen first, then build designs that are simple to use and true to your business. You work directly with the people making your site.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>Clear communication</strong>You know what we are doing and why.</li>
+        <li><strong>Built for every screen</strong>Your site works on phones, tablets and desktops.</li>
+        <li><strong>Easy to maintain</strong>Clean code with no unnecessary extras.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <h2>Our services</h2>
+      <p>Choose one service or combine all three.</p>
+      <div class="services">
+        <article class="service">
+          <h3>Web design</h3>
+          <p>Custom layouts that guide visitors to call, book or buy.</p>
+        </article>
+        <article class="service">
+          <h3>Web development</h3>
+          <p>Fast, responsive pages built with HTML, CSS and JavaScript.</p>
+        </article>
+        <article class="service">
+          <h3>Branding</h3>
+          <p>Logos, colours and typography that make you recognisable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap split">
+      <div>
+        <h2>Contact us</h2>
+        <p>Tell us about your project. The button opens your email app with your message ready to send.</p>
+        <p><br>Email: hello@example.com</p>
+      </div>
+      <form id="form">
+        <label>Name <input name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Open email draft</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
-<footer>© 2026 My First Website</footer>
+
+<footer>
+  <p>&copy; <span id="year"></span> Northlight Studio. All rights reserved.</p>
+</footer>
+
+<script>
+  const YOUR_EMAIL = "hello@example.com"; // Change to your email
+
+  const menuBtn = document.querySelector(".menu-btn");
+  const menu = document.getElementById("menu");
+
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
+
+  // Highlight the current section in the menu
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      menu.querySelectorAll("a").forEach(a =>
+        a.classList.toggle("active", a.hash === "#" + entry.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section").forEach(s => observer.observe(s));
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const subject = encodeURIComponent("Project enquiry from " + data.get("name"));
+    const body = encodeURIComponent(
+      data.get("message") + "\n\nName: " + data.get("name") + "\nEmail: " + data.get("email"));
+    window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+    document.getElementById("status").textContent =
+      "If your email app did not open, write to " + YOUR_EMAIL + ".";
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
